@@ -149,7 +149,7 @@ footer a{color:var(--green)}
 .menucard{background:#fffdf6 radial-gradient(circle at 1px 1px,#efe7d6 1px,transparent 1.5px) 0 0/14px 14px;box-shadow:4px 4px 0 var(--green)}
 h1,.trend h2,.do-one h2,.sec h2,.voice h2,.newsec h2,.notice h2,.kwsec h2{letter-spacing:-.015em}
 @media(max-width:420px){.hero2,.newsec,.sec:nth-of-type(even){margin-inline:-20px;padding-inline:20px}.hero-ph,.sec-ph{margin-inline:-20px}}@media(max-width:350px){.hero2,.newsec,.sec:nth-of-type(even){margin-inline:-16px;padding-inline:16px}.hero-ph,.sec-ph{margin-inline:-16px}}
-</style></head><body><a class="skip" href="#s4">Skip to the menu card</a>
+</style><script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script></head><body><a class="skip" href="#s4">Skip to the menu card</a>
 <div class="bar"><div class="in"><b>Liquor Trends · W49</b><nav class="sw" id="langsw" aria-label="Language"><a href="../?lang=ko" data-l="ko">한</a><a href="../en/" data-l="en" class="on" aria-current="true">EN</a><a href="../ja/" data-l="ja">日</a><a href="../zh/" data-l="zh">中</a></nav></div><div class="prog" id="prog"></div></div>
 <main class="page">
 
@@ -492,6 +492,13 @@ h1,.trend h2,.do-one h2,.sec h2,.voice h2,.newsec h2,.notice h2,.kwsec h2{letter
   function doShare(withCoupon){ var STEXT="[Sewang Liquor Trends W49] Foreign Guests: The Menu Sells the First Drink\nA free guide: three menu fields (ABV · glass price · pairing) and a sample menu card in English, Japanese and Chinese.";
     var sref=couponRef(); var url=location.origin+location.pathname+'?from=share'+(sref?'&ref='+sref:''), title="Liquor Trends W49 — Foreign Guests: The Menu Sells the First Drink";
     ev('report_web_share',{ref:sref||''});
+    var inKakao=/KAKAOTALK/i.test(navigator.userAgent||'');
+    if((inKakao||!navigator.share)&&window.Kakao&&Kakao.Share){ try{ if(!Kakao.isInitialized()) Kakao.init('051405d05504fe15b8137583758e5eca');
+      var desc=STEXT.split('\n').slice(1).join(' ');
+      Kakao.Share.sendDefault({objectType:'feed',content:{title:title,description:desc,imageUrl:'https://msjung75.github.io/sewangliquor/reports/2026-W49/img/og-w49.jpg',link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'Read the report',link:{mobileWebUrl:url,webUrl:url}}]});
+      ev('report_web_share_kakao',{ref:sref||'',inapp:inKakao?1:0});
+      if(withCoupon){ setTimeout(function(){ if(!couponModal){ ev('report_web_coupon_form_first',{after:'kakao'}); showCouponForm('after'); } },700); }
+      return; }catch(e){ ev('report_web_share_kakao_fail',{msg:String(e&&e.message||e).slice(0,80)}); } }
     if(navigator.share){ navigator.share({title:title,text:STEXT,url:url}).then(function(){ ev('report_web_share_done',{ref:sref||''}); if(withCoupon){ ev('report_web_coupon_form_first',{after:'share'}); showCouponForm('after'); } }).catch(function(){ ev('report_web_share_cancel',{}); }); return; }
     var payload=STEXT+'\n'+url; var after=function(){ if(withCoupon&&!couponModal){ ev('report_web_coupon_form_first',{after:'copy'}); showCouponForm('copied'); return; } { var b=document.querySelector('.rf-share'); if(b){ b.textContent=CP.copied; setTimeout(function(){b.textContent=CP.share;},2500);} } };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(payload).then(after,after); } else { try{ var ta=document.createElement('textarea'); ta.value=payload; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){} after(); }
