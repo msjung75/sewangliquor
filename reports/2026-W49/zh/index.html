@@ -491,7 +491,7 @@ footer a{color:var(--green)}
     var sref=couponRef(); var url=location.origin+location.pathname+'?from=share'+(sref?'&ref='+sref:''), title="酒类动向 W49 — 外国客人的第一杯酒，靠菜单来卖";
     ev('report_web_share',{ref:sref||''});
     var inKakao=/KAKAOTALK/i.test(navigator.userAgent||'');
-    if((inKakao||!navigator.share)&&window.Kakao&&Kakao.Share){ try{ if(!Kakao.isInitialized()) Kakao.init('051405d05504fe15b8137583758e5eca');
+    if((inKakao||!navigator.share)&&window.Kakao){ try{ if(!Kakao.isInitialized()) Kakao.init('051405d05504fe15b8137583758e5eca'); if(!Kakao.Share) throw new Error('no Share');
       var desc=STEXT.split('\n').slice(1).join(' ');
       Kakao.Share.sendDefault({objectType:'feed',content:{title:title,description:desc,imageUrl:'https://msjung75.github.io/sewangliquor/reports/2026-W49/img/og-w49.jpg',link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'查看报告',link:{mobileWebUrl:url,webUrl:url}}]});
       ev('report_web_share_kakao',{ref:sref||'',inapp:inKakao?1:0});
