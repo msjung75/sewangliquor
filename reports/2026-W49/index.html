@@ -358,6 +358,7 @@ footer a{color:var(--green)}
   }
   (function(){
     var q=new URLSearchParams(location.search),ref=q.get('ref');
+    if(q.get('cpreset')==='1'){ try{ ['sw-cpreg-','sw-cpso-'].forEach(function(p){ localStorage.removeItem(p+WEEK); }); localStorage.removeItem('sw-share-coupon-'+WEEK+'-ref'); }catch(e){} }
     if(ref&&ref!==couponRef()){ ev('report_web_refopen',{ref:ref}); try{ fetch(COUPON_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'share_ref_open',week:WEEK,ref:ref,visitor:couponRef()}),redirect:'follow'}).catch(function(){}); }catch(e){} }
     var note=document.getElementById('raffleNote');
     if(note) note.textContent=CP.description;
