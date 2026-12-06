@@ -355,7 +355,7 @@ footer a{color:var(--green)}
     var title=bg.querySelector('h3'),intro=bg.querySelector('.p1'),form=bg.querySelector('form'),phone=bg.querySelector('#shareCouponPhone'),privacy=bg.querySelector('.rf-privacy'),terms=bg.querySelector('.rf-terms'),error=bg.querySelector('.rf-err'),submit=bg.querySelector('.rf-submit'),result=bg.querySelector('.rf-result'),share=bg.querySelector('.rf-share'),close=bg.querySelector('.rf-close');
     var otpSend=bg.querySelector('.rf-otp-send'),otpArea=bg.querySelector('.rf-otp-area'),otpCode=bg.querySelector('.rf-otp-input'),otpVerify=bg.querySelector('.rf-otp-verify'),otpStatus=bg.querySelector('.rf-otp-status'),otpTime=bg.querySelector('.rf-otp-time');
     var state={number:'',revision:0,sequence:0,sendBusy:false,verifyBusy:false,challenge:false,challengePhone:'',codeUntil:0,proof:'',proofPhone:'',proofUntil:0,everSent:false,status:CP.otpNeed},couponBusy=false,disposed=false;
-    var postShare=(note==='after'||note==='copied');title.textContent=CP.title;intro.textContent=note==='after'?CP.afterShare:(note==='copied'?CP.copiedShare:CP.description);if(postShare){var sk0=bg.querySelector('.rf-skip');if(sk0)sk0.hidden=true;}bg.querySelector('.rf-phone-label').textContent=CP.phone;
+    var postShare=(note==='after'||note==='copied');try{localStorage.removeItem('sw-cp-pending-'+WEEK);}catch(e){}title.textContent=CP.title;intro.textContent=note==='after'?CP.afterShare:(note==='copied'?CP.copiedShare:CP.description);if(postShare){var sk0=bg.querySelector('.rf-skip');if(sk0)sk0.hidden=true;}bg.querySelector('.rf-phone-label').textContent=CP.phone;
     bg.querySelector('.rf-privacy+span').textContent=CP.privacy;bg.querySelector('.rf-terms+span').textContent=CP.terms;bg.querySelector('.rf-otp-label').textContent=CP.otpCode;
     share.textContent=CP.share;close.textContent=CP.close;
     function digits(){return phone.value.replace(/\D/g,'');}
@@ -493,6 +493,7 @@ footer a{color:var(--green)}
     var inKakao=/KAKAOTALK/i.test(navigator.userAgent||'');
     if((inKakao||!navigator.share)&&window.Kakao){ try{ if(!Kakao.isInitialized()) Kakao.init('051405d05504fe15b8137583758e5eca'); if(!Kakao.Share) throw new Error('no Share');
       var desc=STEXT.split('\n').slice(1).join(' ');
+      try{ if(withCoupon) localStorage.setItem('sw-cp-pending-'+WEEK, String(Date.now())); }catch(e){}
       Kakao.Share.sendDefault({objectType:'feed',content:{title:title,description:desc,imageUrl:'https://msjung75.github.io/sewangliquor/reports/2026-W49/img/og-w49.jpg',link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'查看报告',link:{mobileWebUrl:url,webUrl:url}}]});
       ev('report_web_share_kakao',{ref:sref||'',inapp:inKakao?1:0});
       if(withCoupon){ setTimeout(function(){ if(!couponModal){ ev('report_web_coupon_form_first',{after:'kakao'}); showCouponForm('after'); } },700); }
@@ -502,6 +503,8 @@ footer a{color:var(--green)}
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(payload).then(after,after); } else { try{ var ta=document.createElement('textarea'); ta.value=payload; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){} after(); }
   }
   document.getElementById('shareBtn').addEventListener('click',function(){ev('report_web_share_click',{});shareEntry();});
+  function cpResume(){ var p=0; try{ p=Number(localStorage.getItem('sw-cp-pending-'+WEEK)||0); }catch(e){} if(!p) return; if(Date.now()-p>30*60*1000){ try{localStorage.removeItem('sw-cp-pending-'+WEEK);}catch(e){} return; } if(couponModal||cpFlag('reg')||cpFlag('so')||(CP_END&&Date.now()>Date.parse(CP_END))) return; ev('report_web_coupon_form_first',{after:'return'}); showCouponForm('after'); }
+  setTimeout(cpResume,600); window.addEventListener('pageshow',function(){ setTimeout(cpResume,300); }); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') setTimeout(cpResume,300); });
   document.getElementById('chBtn').addEventListener('click',function(){ ev('report_web_channel',{}); });
 })();
 </script>
