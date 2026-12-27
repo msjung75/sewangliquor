@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>酒类动向 W43 · 啤酒屋在减少，年末准备已经开始</title>
-<meta name="description" content="世王商社 酒类动向 W43 — 全国啤酒屋19,057家，年末聚会帖文集中在12月中旬，酒名提及第3是葡萄酒。3分钟网页版。">
+<meta name="description" content="世王商社 酒类动向 W43 — 全国啤酒屋19,507家，年末聚会帖文集中在12月中旬，酒名提及第3是葡萄酒。3分钟网页版。">
 <meta property="og:title" content="酒类动向 W43 — 啤酒屋在减少，年末准备已经开始">
 <meta property="og:description" content="店主3分钟摘要 · 世王商社 每周市场动向">
 <meta property="og:type" content="article">
@@ -155,7 +155,7 @@ footer b{color:var(--ink)}
   <h1>啤酒屋在减少，<br><em>年末准备</em><br>已经开始</h1>
   <p>从过去两个冬季的帖文和今年公开的预约公告中找到的线索</p>
   <div class="chips">
-    <div class="chip"><div class="n">19,057</div><div class="l">全国啤酒屋</div></div>
+    <div class="chip"><div class="n">19,507</div><div class="l">全国啤酒屋</div></div>
     <div class="chip"><div class="n">12月中旬</div><div class="l">年末帖文高峰</div></div>
     <div class="chip"><div class="n">葡萄酒第3</div><div class="l">酒名提及</div></div>
   </div>
@@ -168,16 +168,17 @@ footer b{color:var(--ink)}
   <span class="tag">01 · 市场</span>
   <h2>全国啤酒屋<br><em>首次跌破2万家</em></h2>
   <div class="card">
-    <div class="big">19,057<small>家</small></div>
+    <div class="big">19,507<small>家</small></div>
     <p class="sub">2026年8月 · 国税厅经营者数</p>
     <svg id="hofBars" viewBox="0 0 340 170" role="img" aria-label="历年8月全国啤酒屋经营者数柱状图"></svg>
     <div class="how">读法 · 每年8月的经营者数。虚线为2万家。</div>
   </div>
   <div class="duo">
-    <div class="card"><div class="v neg">−2,353</div><div class="k">同比 (−11.0%)</div></div>
-    <div class="card"><div class="v neg">−11,768</div><div class="k">较2020年 (−38.2%)</div></div>
+    <div class="card"><div class="v neg">−1,894</div><div class="k">同比 (−8.9%)</div></div>
+    <div class="card"><div class="v neg">−11,318</div><div class="k">较2020年 (−36.7%)</div></div>
   </div>
   <p class="src">资料：国税厅国税统计（各年8月），引自电子新闻 2026.10.14。20多岁人群的酒馆消费额也同比减少20.9%（NH农协银行 2026.1）。</p>
+  <p class="src"><b>更正（2026.12.28）：</b>最初刊登的19,057家（−11.0%）为数字誊写错误。据国税厅国税统计，2026年8月全国啤酒屋经营者为19,507名，比一年前（21,401名）减少1,894名（8.9%）。</p>
 </section>
 
 <section id="s2">
@@ -310,7 +311,7 @@ footer b{color:var(--ink)}
 
   // 01 호프주점 막대
   (function(){
-    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21410],[2026,19057]];
+    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21401],[2026,19507]];
     var W=340,top=24,bot=144,max=32000,bw=32,gap=(W-d.length*bw)/(d.length+1);
     var y=function(v){ return bot-(v/max)*(bot-top); };
     var y2=y(20000); s.appendChild(el('line',{x1:0,x2:W,y1:y2,y2:y2,stroke:'#9a9384','stroke-dasharray':'4 4','stroke-width':1}));

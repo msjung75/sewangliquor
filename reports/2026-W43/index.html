@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>주류동향 W43 · 호프주점은 줄고, 연말 준비는 이미 시작됐다</title>
-<meta name="description" content="세왕상사 주류동향 W43 — 전국 호프주점 19,057곳, 연말 모임 글은 12월 중순, 술 이름 3위는 와인. 3분 웹판.">
+<meta name="description" content="세왕상사 주류동향 W43 — 전국 호프주점 19,507곳, 연말 모임 글은 12월 중순, 술 이름 3위는 와인. 3분 웹판.">
 <meta property="og:title" content="주류동향 W43 — 호프주점은 줄고, 연말 준비는 이미 시작됐다">
 <meta property="og:description" content="사장님용 3분 요약 · 세왕상사 주간 시장동향">
 <meta property="og:type" content="article">
@@ -167,7 +167,7 @@ footer b{color:var(--ink)}
   <h1>호프주점은 줄고,<br><em>연말 준비는</em><br>이미 시작됐다</h1>
   <p>지난 두 겨울의 게시글과 올해 공개 예약 안내에서 찾은 단서</p>
   <div class="chips">
-    <div class="chip"><div class="n">19,057</div><div class="l">전국 호프주점</div></div>
+    <div class="chip"><div class="n">19,507</div><div class="l">전국 호프주점</div></div>
     <div class="chip"><div class="n">12월 중순</div><div class="l">연말 모임 글 정점</div></div>
     <div class="chip"><div class="n">와인 3위</div><div class="l">술 이름 언급</div></div>
   </div>
@@ -180,16 +180,17 @@ footer b{color:var(--ink)}
   <span class="tag">01 · 시장</span>
   <h2>전국 호프주점,<br><em>처음 2만 곳 아래</em></h2>
   <div class="card">
-    <div class="big">19,057<small>곳</small></div>
+    <div class="big">19,507<small>곳</small></div>
     <p class="sub">2026년 8월 · 국세청 사업자 수</p>
     <svg id="hofBars" viewBox="0 0 340 170" role="img" aria-label="연도별 8월 전국 호프주점 사업자 수 막대그래프"></svg>
     <div class="how">읽는 법 · 매년 8월 사업자 수. 점선이 2만 곳.</div>
   </div>
   <div class="duo">
-    <div class="card"><div class="v neg">−2,353</div><div class="k">1년 전보다 (−11.0%)</div></div>
-    <div class="card"><div class="v neg">−11,768</div><div class="k">2020년보다 (−38.2%)</div></div>
+    <div class="card"><div class="v neg">−1,894</div><div class="k">1년 전보다 (−8.9%)</div></div>
+    <div class="card"><div class="v neg">−11,318</div><div class="k">2020년보다 (−36.7%)</div></div>
   </div>
   <p class="src">자료: 국세청 국세통계(각 연도 8월), 전자신문 2026.10.14 인용. 20대 주점 이용 금액도 전년보다 20.9% 감소(NH농협은행 2026.1).</p>
+  <p class="src"><b>바로잡습니다(2026.12.28):</b> 처음 실은 19,057곳(−11.0%)은 숫자를 잘못 옮긴 것입니다. 국세청 국세통계 기준 2026년 8월 전국 호프주점 사업자는 1만 9,507명으로, 1년 전(2만 1,401명)보다 1,894명(8.9%) 줄었습니다.</p>
 </section>
 
 <section id="s2">
@@ -323,7 +324,7 @@ footer b{color:var(--ink)}
 
   // 01 호프주점 막대
   (function(){
-    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21410],[2026,19057]];
+    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21401],[2026,19507]];
     var W=340,top=24,bot=144,max=32000,bw=32,gap=(W-d.length*bw)/(d.length+1);
     var y=function(v){ return bot-(v/max)*(bot-top); };
     var y2=y(20000); s.appendChild(el('line',{x1:0,x2:W,y1:y2,y2:y2,stroke:'#9a9384','stroke-dasharray':'4 4','stroke-width':1}));

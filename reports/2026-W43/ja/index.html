@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>酒類動向 W43 · ホプは減り、年末準備は始まった</title>
-<meta name="description" content="セワン商事 酒類動向 W43 — 全国のホプ19,057軒、年末の集まりの投稿は12月中旬に集中、酒名の言及3位はワイン。3分で読めるウェブ版。">
+<meta name="description" content="セワン商事 酒類動向 W43 — 全国のホプ19,507軒、年末の集まりの投稿は12月中旬に集中、酒名の言及3位はワイン。3分で読めるウェブ版。">
 <meta property="og:title" content="酒類動向 W43 — ホプは減り、年末準備は始まった">
 <meta property="og:description" content="オーナー向け3分要約 · セワン商事 週間市場動向">
 <meta property="og:type" content="article">
@@ -155,7 +155,7 @@ footer b{color:var(--ink)}
   <h1>ホプは減り、<br><em>年末準備は</em><br>もう始まった</h1>
   <p>過去2回の冬の投稿と、今年公開された予約案内から探った手がかり</p>
   <div class="chips">
-    <div class="chip"><div class="n">19,057</div><div class="l">全国のホプ</div></div>
+    <div class="chip"><div class="n">19,507</div><div class="l">全国のホプ</div></div>
     <div class="chip"><div class="n">12月中旬</div><div class="l">年末の投稿が集中</div></div>
     <div class="chip"><div class="n">ワイン3位</div><div class="l">酒名の言及</div></div>
   </div>
@@ -168,16 +168,17 @@ footer b{color:var(--ink)}
   <span class="tag">01 · 市場</span>
   <h2>全国のホプ、<br><em>初めて2万軒を割る</em></h2>
   <div class="card">
-    <div class="big">19,057<small>軒</small></div>
+    <div class="big">19,507<small>軒</small></div>
     <p class="sub">2026年8月 · 国税庁の事業者数</p>
     <svg id="hofBars" viewBox="0 0 340 170" role="img" aria-label="各年8月の全国ホプ事業者数の棒グラフ"></svg>
     <div class="how">読み方 · 毎年8月の事業者数。点線が2万軒。</div>
   </div>
   <div class="duo">
-    <div class="card"><div class="v neg">−2,353</div><div class="k">前年比 (−11.0%)</div></div>
-    <div class="card"><div class="v neg">−11,768</div><div class="k">2020年比 (−38.2%)</div></div>
+    <div class="card"><div class="v neg">−1,894</div><div class="k">前年比 (−8.9%)</div></div>
+    <div class="card"><div class="v neg">−11,318</div><div class="k">2020年比 (−36.7%)</div></div>
   </div>
   <p class="src">出典：国税庁 国税統計（各年8月）、電子新聞 2026.10.14 引用。20代の酒場利用額も前年比20.9%減（NH農協銀行 2026.1）。</p>
+  <p class="src"><b>訂正（2026.12.28）：</b>当初掲載の19,057軒（−11.0%）は数字の転記ミスでした。国税庁の国税統計によると、2026年8月の全国のホプ事業者は19,507人で、1年前（21,401人）から1,894人（8.9%）減りました。</p>
 </section>
 
 <section id="s2">
@@ -310,7 +311,7 @@ footer b{color:var(--ink)}
 
   // 01 호프주점 막대
   (function(){
-    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21410],[2026,19057]];
+    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21401],[2026,19507]];
     var W=340,top=24,bot=144,max=32000,bw=32,gap=(W-d.length*bw)/(d.length+1);
     var y=function(v){ return bot-(v/max)*(bot-top); };
     var y2=y(20000); s.appendChild(el('line',{x1:0,x2:W,y1:y2,y2:y2,stroke:'#9a9384','stroke-dasharray':'4 4','stroke-width':1}));

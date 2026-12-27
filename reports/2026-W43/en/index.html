@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sewang Market Report W43 · Fewer hof pubs, year-end prep has begun</title>
-<meta name="description" content="Sewang Trading Market Report W43 — 19,057 hof pubs nationwide, year-end gathering posts peak mid-December, wine is the 3rd most-mentioned drink. 3-minute web edition.">
+<meta name="description" content="Sewang Trading Market Report W43 — 19,507 hof pubs nationwide, year-end gathering posts peak mid-December, wine is the 3rd most-mentioned drink. 3-minute web edition.">
 <meta property="og:title" content="Market Report W43 — Fewer hof pubs, year-end prep has begun">
 <meta property="og:description" content="A 3-minute brief for owners · Sewang Trading weekly market report">
 <meta property="og:type" content="article">
@@ -155,7 +155,7 @@ footer b{color:var(--ink)}
   <h1>Fewer hof pubs,<br><em>year-end prep</em><br>has already begun</h1>
   <p>Clues from posts over the last two winters and this year's public booking notices</p>
   <div class="chips">
-    <div class="chip"><div class="n">19,057</div><div class="l">Hof pubs nationwide</div></div>
+    <div class="chip"><div class="n">19,507</div><div class="l">Hof pubs nationwide</div></div>
     <div class="chip"><div class="n">Mid-Dec</div><div class="l">Year-end posts peak</div></div>
     <div class="chip"><div class="n">Wine #3</div><div class="l">Drink mentions</div></div>
   </div>
@@ -168,16 +168,17 @@ footer b{color:var(--ink)}
   <span class="tag">01 · Market</span>
   <h2>Hof pubs nationwide<br><em>fall below 20,000</em></h2>
   <div class="card">
-    <div class="big">19,057<small>pubs</small></div>
+    <div class="big">19,507<small>pubs</small></div>
     <p class="sub">Aug 2026 · National Tax Service business count</p>
     <svg id="hofBars" viewBox="0 0 340 170" role="img" aria-label="Bar chart of hof pubs nationwide each August"></svg>
     <div class="how">How to read · Business count each August. Dashed line = 20,000.</div>
   </div>
   <div class="duo">
-    <div class="card"><div class="v neg">−2,353</div><div class="k">vs. a year ago (−11.0%)</div></div>
-    <div class="card"><div class="v neg">−11,768</div><div class="k">vs. 2020 (−38.2%)</div></div>
+    <div class="card"><div class="v neg">−1,894</div><div class="k">vs. a year ago (−8.9%)</div></div>
+    <div class="card"><div class="v neg">−11,318</div><div class="k">vs. 2020 (−36.7%)</div></div>
   </div>
   <p class="src">Source: National Tax Service statistics (August each year), cited by Electronic Times, 2026.10.14. Bar spending by people in their 20s also fell 20.9% year on year (NH NongHyup Bank, 2026.1).</p>
+  <p class="src"><b>Correction (2026.12.28):</b> The figure first published, 19,057 (−11.0%), was copied incorrectly. National Tax Service statistics show 19,507 hof pub operators nationwide in August 2026, down 1,894 (8.9%) from 21,401 a year earlier.</p>
 </section>
 
 <section id="s2">
@@ -310,7 +311,7 @@ footer b{color:var(--ink)}
 
   // 01 호프주점 막대
   (function(){
-    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21410],[2026,19057]];
+    var s=document.getElementById('hofBars'), d=[[2020,30825],[2021,27341],[2022,26358],[2023,25158],[2024,23546],[2025,21401],[2026,19507]];
     var W=340,top=24,bot=144,max=32000,bw=32,gap=(W-d.length*bw)/(d.length+1);
     var y=function(v){ return bot-(v/max)*(bot-top); };
     var y2=y(20000); s.appendChild(el('line',{x1:0,x2:W,y1:y2,y2:y2,stroke:'#9a9384','stroke-dasharray':'4 4','stroke-width':1}));
