@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세왕상사 사장님 리포트 신청</title>
+<meta name="description" content="호프집 19,507곳, 작년보다 8.9% 줄었습니다. 세왕상사 사장님 리포트를 문자로 받아보세요.">
+<style>
+  :root{
+    --bg:#0d1220; --gold:#d9a93f; --gold-dark:#c2942e;
+    --text:#ffffff; --muted:#a7b0c2; --card:#ffffff; --ink:#141a2a; --sub:#6b7280;
+    --border:#d4d9e2; --error:#d64545; --ok:#1f9d63;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    background:var(--bg); color:var(--text);
+    border-top:6px solid var(--gold);
+    min-height:100dvh;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:40px 24px calc(32px + env(safe-area-inset-bottom))}
+  .eyebrow{color:var(--gold);font-weight:700;font-size:17px;letter-spacing:.02em;margin:0 0 22px}
+  h1{font-size:clamp(38px,11vw,56px);line-height:1.12;margin:0;font-weight:800;letter-spacing:-.02em}
+  h1 .line2{font-size:.62em;display:block;margin-top:8px}
+  .lead{color:var(--muted);font-size:18px;line-height:1.55;margin:22px 0 34px}
+  .card{background:var(--card);color:var(--ink);border-radius:22px;padding:28px 24px}
+  label.field{display:block;font-weight:700;font-size:18px;margin-bottom:12px}
+  input[type=tel]{
+    width:100%;font-size:20px;padding:16px;border:1.5px solid var(--border);
+    border-radius:12px;outline:none;color:var(--ink);background:#fff;
+  }
+  input[type=tel]:focus{border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(217,169,63,.25)}
+  input[type=tel]::placeholder{color:#9aa3b5}
+  .agree{display:flex;gap:14px;align-items:flex-start;margin-top:24px;cursor:pointer}
+  .agree input{
+    appearance:none;width:28px;height:28px;flex:0 0 28px;margin:2px 0 0;
+    border:1.5px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;position:relative;
+  }
+  .agree input:checked{background:var(--gold);border-color:var(--gold)}
+  .agree input:checked::after{
+    content:"";position:absolute;left:8px;top:3px;width:8px;height:15px;
+    border:solid #141a2a;border-width:0 3px 3px 0;transform:rotate(45deg);
+  }
+  .agree .t{font-weight:700;font-size:18px;line-height:1.35}
+  .agree .d{color:var(--sub);font-size:15px;margin-top:3px;line-height:1.45}
+  button{
+    width:100%;margin-top:30px;padding:19px;border:0;border-radius:14px;
+    background:var(--gold);color:#141a2a;font-size:21px;font-weight:800;cursor:pointer;
+    font-family:inherit;
+  }
+  button:active{background:var(--gold-dark)}
+  button:disabled{opacity:.55;cursor:default}
+  .msg{display:none;margin-top:18px;font-size:16px;line-height:1.5;border-radius:12px;padding:14px 16px}
+  .msg.error{display:block;background:#fdecec;color:var(--error)}
+  .msg.ok{display:block;background:#e8f7ef;color:var(--ok);font-weight:700}
+  .foot{color:var(--muted);font-size:16px;margin:26px 2px 0;line-height:1.55}
+  .privacy{color:#7c8699;font-size:13px;line-height:1.6;margin:18px 2px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">세왕상사 · 사장님 리포트</p>
+  <h1>호프집 19,507곳<span class="line2">작년보다 8.9% 줄었습니다</span></h1>
+  <p class="lead">생맥주 한 잔도 1월 1일부터 약 63원 올라요.<br>숫자 뒤에 숨은 이유, 리포트로 정리해 드립니다.</p>
+
+  <form class="card" id="applyForm" novalidate>
+    <label class="field" for="phone">휴대폰 번호</label>
+    <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel"
+           placeholder="010-0000-0000" maxlength="13" required>
+
+    <label class="agree">
+      <input type="checkbox" id="agreeRequired">
+      <span>
+        <span class="t">[필수] 개인정보 수집·이용 동의</span>
+        <span class="d" style="display:block">리포트 문자 발송에만 사용해요</span>
+      </span>
+    </label>
+
+    <label class="agree">
+      <input type="checkbox" id="agreeOptional">
+      <span>
+        <span class="t">[선택] 창업·납품 상담 연락 동의</span>
+        <span class="d" style="display:block">동의하신 분께만 따로 연락드려요</span>
+      </span>
+    </label>
+
+    <button type="submit" id="submitBtn">문자로 리포트 받기</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+
+  <p class="foot">신청하면 바로 문자로 리포트 링크가 도착합니다.</p>
+  <p class="privacy">
+    수집 항목: 휴대폰 번호 · 수집 목적: 사장님 리포트 문자 발송 ·
+    보유 기간: 발송 후 1년 이내 파기. 동의를 거부하실 수 있으나, 거부 시 리포트 발송이 어렵습니다.
+    선택 동의는 창업·납품 상담 연락 목적으로만 사용합니다.
+  </p>
+</main>
+
+<script>
+  // 배포 환경에 맞게 수정: 같은 서버에서 서빙하면 "" (상대경로), 분리 호스팅이면 백엔드 주소
+  const API_BASE = "";
+  const form = document.getElementById("applyForm");
+  const phoneInput = document.getElementById("phone");
+  const btn = document.getElementById("submitBtn");
+  const msg = document.getElementById("msg");
+
+  // 입력 중 자동 하이픈
+  phoneInput.addEventListener("input", () => {
+    const d = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+    phoneInput.value = d.length > 7 ? d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7)
+                      : d.length > 3 ? d.slice(0,3)+"-"+d.slice(3) : d;
+  });
+
+  function show(type, text){ msg.className = "msg " + type; msg.textContent = text; }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const phone = phoneInput.value.replace(/\D/g, "");
+    if (!/^01[016789]\d{7,8}$/.test(phone)) {
+      show("error", "휴대폰 번호를 다시 확인해 주세요."); phoneInput.focus(); return;
+    }
+    if (!document.getElementById("agreeRequired").checked) {
+      show("error", "리포트 발송을 위해 필수 동의에 체크해 주세요."); return;
+    }
+    btn.disabled = true; btn.textContent = "보내는 중…"; msg.className = "msg";
+    try {
+      const res = await fetch(API_BASE + "/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone,
+          agreeRequired: true,
+          agreeConsult: document.getElementById("agreeOptional").checked,
+          source: new URLSearchParams(location.search).get("utm_source") || "direct"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "신청에 실패했어요. 잠시 후 다시 시도해 주세요.");
+      show("ok", "신청 완료! 문자로 리포트 링크를 보냈어요. 확인해 주세요.");
+      btn.textContent = "신청 완료";
+    } catch (err) {
+      show("error", err.message);
+      btn.disabled = false; btn.textContent = "문자로 리포트 받기";
+    }
+  });
+</script>
+</body>
+</html>
